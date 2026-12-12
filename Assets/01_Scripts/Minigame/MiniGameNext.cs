@@ -32,4 +32,22 @@ public class MiniGameNext : MonoBehaviour
             Debug.LogError("GameProgressManager가 없습니다.");
         }
     }
+
+    // 최종 결론 정답 (ConclusionButton1에서 호출)
+    public void OnConclusionSuccess()
+    {
+        if (GameProgressManager.Instance != null)
+            GameProgressManager.Instance.MiniGame1Success();
+        else
+            Debug.LogError("GameProgressManager가 없습니다.");
+    }
+
+    // 최종 결론 오답 (ConclusionButton2에서 호출)
+    public void OnConclusionFail()
+    {
+        if (GameProgressManager.Instance != null)
+            GameProgressManager.Instance.MiniGame1Fail();
+        else
+            Debug.LogError("GameProgressManager가 없습니다.");
+    }
 }

@@ -2896,6 +2896,10 @@ MonoBehaviour:
   choiceController: {fileID: 2030012216}
   standingController: {fileID: 931518902}
   cgController: {fileID: 469810045}
+  backgroundImage: {fileID: 835513415}
+  shakeTargets:
+  - {fileID: 835513414}
+  - {fileID: 931518901}
   fadeController: {fileID: 2056223596}
   animController: {fileID: 1941046941}
   skipInterval: 0.07
@@ -4069,6 +4073,7 @@ MonoBehaviour:
   refutationSceneName: RefutationScene
   judgeSceneName: JudgeScene
   miniGameSceneName: MiniGameScene
+  puzzleSceneName: PuzzleScene
   scenarioList:
   - {fileID: 11400000, guid: 20ca65d9f4226934784d2876f776d54a, type: 2}
   - {fileID: 11400000, guid: eb80967a6d677f846882326bad290a3f, type: 2}
@@ -5621,6 +5626,13 @@ MonoBehaviour:
   chapter1Stage1ConclutionFScenario: {fileID: 11400000, guid: ad0ed25dfa5d72e4abdb5cef4f9600f5, type: 2}
   chapter1Stage2Scenario: {fileID: 11400000, guid: eb9bf2097d95a024898d6002a939ac51, type: 2}
   chapter1Stage2RefutationSuccessScenario: {fileID: 11400000, guid: a087068733682bb45ba5b974ab8fce0a, type: 2}
+  chapter1Stage3IntroScenario: {fileID: 0}
+  chapter1Stage3RefutationIntroScenario: {fileID: 0}
+  chapter1Stage3RevealScenario: {fileID: 0}
+  chapter1Stage3FinalRefutationScenario: {fileID: 0}
+  chapter1Stage3ClearScenario: {fileID: 0}
+  chapter1Stage4IntroScenario: {fileID: 0}
+  chapter1Stage4MemoryScenario: {fileID: 0}
   fadeDuration: 0.5
   blackHoldDuration: 0.3
 --- !u!4 &2103180771

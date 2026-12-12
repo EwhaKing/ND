@@ -145,6 +145,7 @@ public class ClueDetailPopup : MonoBehaviour
             if (clueData.clueIcon != null)
             {
                 clueImage.sprite = clueData.clueIcon;
+                clueImage.preserveAspect = true;
                 clueImage.gameObject.SetActive(true);
             }
             else

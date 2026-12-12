@@ -29,6 +29,11 @@ public class RefutationManager : MonoBehaviour
     [SerializeField] private GameObject rightArrowBtn;
     [SerializeField] private GameObject successPopupUI;
     [SerializeField] private TextMeshProUGUI lifeText;
+
+        [Header("정답 연출")]
+    [SerializeField] private CanvasGroup successCanvasGroup;   // FinishText에 CanvasGroup 추가 후 연결
+    [SerializeField] private Image successFlash;                // 화면 전체를 덮는 흰색 Image (처음엔 꺼 둠)
+    [SerializeField] private RectTransform shakeTarget;         // 흔들 대상 (선택, 비워도 됨)
     
     [Header("인벤토리")]
     [SerializeField] private GameObject evidenceSelectionPanel;
@@ -296,7 +301,7 @@ public class RefutationManager : MonoBehaviour
             if (iconTransform != null && clue.clueIcon != null)
             {
                 Image iconImage = iconTransform.GetComponent<Image>();
-                if (iconImage != null) iconImage.sprite = clue.clueIcon;
+                if (iconImage != null) { iconImage.sprite = clue.clueIcon; iconImage.preserveAspect = true; }
             }
         }
     }
@@ -337,16 +342,34 @@ public class RefutationManager : MonoBehaviour
 
     private System.Collections.IEnumerator CoSuccessCutinRoutine()
     {
-        // 1. 컷인 / 정답 텍스트 UI 활성화
-        if (successPopupUI != null)
+        RectTransform popupRect = successPopupUI != null ? successPopupUI.GetComponent<RectTransform>() : null;
+        Vector2 basePos = shakeTarget != null ? shakeTarget.anchoredPosition : Vector2.zero;
+
+        if (successFlash != null) successFlash.gameObject.SetActive(true);
+        if (successPopupUI != null) successPopupUI.SetActive(true);
+
+        // "논파!" 스탬프: 크게 → 원래 크기로 쾅, 흰 플래시는 사라지고 화면은 잠깐 흔들림
+        float t = 0f, dur = 0.25f;
+        while (t < dur)
         {
-            successPopupUI.SetActive(true);
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / dur);
+            float ease = 1f - Mathf.Pow(1f - k, 3f);
+
+            if (popupRect != null) popupRect.localScale = Vector3.one * Mathf.Lerp(2.2f, 1f, ease);
+            if (successCanvasGroup != null) successCanvasGroup.alpha = k;
+            if (successFlash != null) successFlash.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.8f, 0f, k));
+            if (shakeTarget != null) shakeTarget.anchoredPosition = basePos + UnityEngine.Random.insideUnitCircle * 14f * (1f - k);
+
+            yield return null;
         }
 
-        // 2. 설정한 시간(예: 3.5초) 동안 클릭/입력을 막고 대기
-        yield return new WaitForSeconds(successCutinDuration);
+        if (popupRect != null) popupRect.localScale = Vector3.one;
+        if (shakeTarget != null) shakeTarget.anchoredPosition = basePos;
+        if (successFlash != null) successFlash.gameObject.SetActive(false);
 
-        // 3. 시간이 지나면 컷인 UI를 끄고 자동으로 다음 DIALOGUE 단계로 진행
+        // 잠깐 보여준 뒤 다음 대사로
+        yield return new WaitForSeconds(0.9f);
         ConfirmSuccess();
     }
 

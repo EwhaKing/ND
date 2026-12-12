@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 7ab11556ade3d394f917679e9af6ad10
+guid: afc81747df0ec2348b27539a813fea19
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6794305457321429515
-    second: Cake_0
-  - first:
-      213: -8715940033265162
-    second: Cake_1
+      213: 5670732621190257608
+    second: Money_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -99,27 +96,40 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cake_0
+      name: Money_0
       rect:
         serializedVersion: 2
-        x: 149
-        y: 177
-        width: 726
-        height: 669
+        x: 357
+        y: 124
+        width: 310
+        height: 776
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f5bbd03f27c5b1a0800000000000000
-      internalID: -6794305457321429515
+      spriteID: 8cbd34e264d72be40800000000000000
+      internalID: 5670732621190257608
       vertices: []
       indices: 
       edges: []
@@ -128,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8e8de65217716fe4d8bffcb9b41c160b
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -138,8 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Cake_0: -6794305457321429515
-      Cake_1: -8715940033265162
+      Money_0: 5670732621190257608
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

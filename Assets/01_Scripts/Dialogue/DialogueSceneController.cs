@@ -25,6 +25,17 @@ public class DialogueSceneController : MonoBehaviour
     [SerializeField] private ScenarioData chapter1Stage2Scenario;
     [SerializeField] private ScenarioData chapter1Stage2RefutationSuccessScenario;
 
+    [Header("Stage 3")]
+    [SerializeField] private ScenarioData chapter1Stage3IntroScenario;            // 3-00
+    [SerializeField] private ScenarioData chapter1Stage3RefutationIntroScenario;  // 3-02
+    [SerializeField] private ScenarioData chapter1Stage3RevealScenario;           // 중간 반전 + 3-05
+    [SerializeField] private ScenarioData chapter1Stage3FinalRefutationScenario;  // 3-06
+    [SerializeField] private ScenarioData chapter1Stage3ClearScenario;            // 3-08
+
+    [Header("Stage 4")]
+    [SerializeField] private ScenarioData chapter1Stage4IntroScenario;            // ST4-00
+    [SerializeField] private ScenarioData chapter1Stage4MemoryScenario;           // ST4-02~05
+
 
 
     [Header("Transition")]
@@ -213,6 +224,27 @@ public class DialogueSceneController : MonoBehaviour
 
             case GameFlowStep.Chapter1Stage2RefutationSuccessDialogue:
                 return chapter1Stage2RefutationSuccessScenario;
+            
+            case GameFlowStep.Chapter1Stage3IntroDialogue:
+                return chapter1Stage3IntroScenario;
+
+            case GameFlowStep.Chapter1Stage3RefutationIntroDialogue:
+                return chapter1Stage3RefutationIntroScenario;
+
+            case GameFlowStep.Chapter1Stage3RevealDialogue:
+                return chapter1Stage3RevealScenario;
+
+            case GameFlowStep.Chapter1Stage3FinalRefutationDialogue:
+                return chapter1Stage3FinalRefutationScenario;
+
+            case GameFlowStep.Chapter1Stage3ClearDialogue:
+                return chapter1Stage3ClearScenario;
+
+            case GameFlowStep.Chapter1Stage4IntroDialogue:
+                return chapter1Stage4IntroScenario;
+
+            case GameFlowStep.Chapter1Stage4MemoryDialogue:
+                return chapter1Stage4MemoryScenario;
 
 
             default:
