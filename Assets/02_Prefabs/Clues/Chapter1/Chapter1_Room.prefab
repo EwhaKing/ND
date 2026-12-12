@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 40.125122, y: -0.9425659}
+  m_AnchoredPosition: {x: -796.784, y: -0.943}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7066002595365316849
@@ -111,7 +111,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 40.125122, y: -0.9425659}
+  m_AnchoredPosition: {x: -796.784, y: -0.9425659}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4339276180928025342
@@ -139,7 +139,7 @@ Transform:
   m_GameObject: {fileID: 4339276180928025342}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 919.8749, y: 540.94257, z: 0}
+  m_LocalPosition: {x: -40.125, y: 0.943, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -290,7 +290,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64dcbf7dfb55fab488500dbadf10a217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInteract
-  hiddenClueObject: {fileID: 6175519383155636284}
+  hiddenClueObject: {fileID: 1338369472564138055}
 --- !u!1001 &2221566957061509251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -433,7 +433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64dcbf7dfb55fab488500dbadf10a217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInteract
-  hiddenClueObject: {fileID: 5887520852281926368}
+  hiddenClueObject: {fileID: 2802993424397939382}
 --- !u!1001 &2469683218622706458
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -576,7 +576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64dcbf7dfb55fab488500dbadf10a217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInteract
-  hiddenClueObject: {fileID: 7865019602628133241}
+  hiddenClueObject: {fileID: 6588010846156845410}
 --- !u!1001 &5911498732674960662
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -637,6 +637,26 @@ PrefabInstance:
 --- !u!4 &975894633133902570 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6882289926686853116, guid: f2eb70657c17f28459e7b3bfa2c224a9, type: 3}
+  m_PrefabInstance: {fileID: 5911498732674960662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1338369472564138055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4655326972231736657, guid: f2eb70657c17f28459e7b3bfa2c224a9, type: 3}
+  m_PrefabInstance: {fileID: 5911498732674960662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2802993424397939382 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8426207886589165472, guid: f2eb70657c17f28459e7b3bfa2c224a9, type: 3}
+  m_PrefabInstance: {fileID: 5911498732674960662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4545677317551437278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7862336798103926984, guid: f2eb70657c17f28459e7b3bfa2c224a9, type: 3}
+  m_PrefabInstance: {fileID: 5911498732674960662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6588010846156845410 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 676819996140780660, guid: f2eb70657c17f28459e7b3bfa2c224a9, type: 3}
   m_PrefabInstance: {fileID: 5911498732674960662}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8452408809533351237
@@ -776,7 +796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64dcbf7dfb55fab488500dbadf10a217, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInteract
-  hiddenClueObject: {fileID: 4191944579228079910}
+  hiddenClueObject: {fileID: 4545677317551437278}
 --- !u!224 &7627162830905957033 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2059795571155697644, guid: 5f5f395d38b640d4fb8128cacfbc385f, type: 3}

@@ -32,6 +32,12 @@ public class ScenarioDataEditor : Editor
 {
     private ScenarioData scenarioData;
     private readonly List<bool> stepFoldouts = new List<bool>();
+
+    // CSV 범위로 대사 Step 한 번에 추가하기
+    private TextAsset rangeCsv;
+    private string rangeStartId = "";
+    private string rangeEndId = "";
+
     private void OnEnable()
     {
         scenarioData = (ScenarioData)target;
@@ -66,7 +72,8 @@ public class ScenarioDataEditor : Editor
             stepFoldouts[i] =
                 EditorGUILayout.Foldout(
                     stepFoldouts[i],
-                    $"Step {i + 1} - {step.stepType}",
+                    $"Step {i + 1} - {step.stepType}" +
+                    (step.stepType == ScenarioStepType.Dialogue ? $"  ({step.dialogueId})" : ""),
                     true
                 );
 
@@ -99,6 +106,14 @@ public class ScenarioDataEditor : Editor
             }
 
             GUI.enabled = true;
+
+            if (GUILayout.Button("Insert", GUILayout.Width(50)))
+            {
+                scenarioData.steps.Insert(i, new ScenarioStep());   // 이 Step 바로 위에 빈 Step 추가
+                stepFoldouts.Insert(i, true);
+                EditorUtility.SetDirty(scenarioData);
+                break;
+            }
 
             if (GUILayout.Button("Remove", GUILayout.Width(50)))
             {
@@ -134,6 +149,17 @@ public class ScenarioDataEditor : Editor
             stepFoldouts.Add(true);
         }
 
+        EditorGUILayout.Space(10);
+        EditorGUILayout.LabelField("CSV 범위로 대사 Step 추가", EditorStyles.boldLabel);
+        rangeCsv = (TextAsset)EditorGUILayout.ObjectField("대사 CSV", rangeCsv, typeof(TextAsset), false);
+        rangeStartId = EditorGUILayout.TextField("시작 ID", rangeStartId);
+        rangeEndId = EditorGUILayout.TextField("끝 ID", rangeEndId);
+
+        if (GUILayout.Button("범위 대사 Step 추가"))
+        {
+            AddDialogueRange();
+        }
+
         if (GUI.changed)
         {
             EditorUtility.SetDirty(scenarioData);
@@ -141,6 +167,65 @@ public class ScenarioDataEditor : Editor
 
         serializedObject.ApplyModifiedProperties();
     }
+
+    /// <summary>
+    /// CSV에서 시작 ID ~ 끝 ID 사이의 줄을 순서대로 Dialogue Step으로 추가한다.
+    /// (ID가 빈 줄 = 구간 제목 줄은 건너뜀)
+    /// </summary>
+    private void AddDialogueRange()
+    {
+        if (rangeCsv == null ||
+            string.IsNullOrWhiteSpace(rangeStartId) ||
+            string.IsNullOrWhiteSpace(rangeEndId))
+        {
+            Debug.LogWarning("[ScenarioEditor] 대사 CSV, 시작 ID, 끝 ID를 모두 입력해 주세요.");
+            return;
+        }
+
+        string startId = rangeStartId.Trim();
+        string endId = rangeEndId.Trim();
+
+        Undo.RecordObject(scenarioData, "Add Dialogue Range");
+
+        bool inRange = false;
+        bool foundEnd = false;
+        int added = 0;
+
+        foreach (string raw in rangeCsv.text.Split('\n'))
+        {
+            string line = raw.Trim('\r', '\uFEFF');
+            int comma = line.IndexOf(',');
+            string id = (comma >= 0 ? line.Substring(0, comma) : line).Trim();
+
+            if (string.IsNullOrEmpty(id)) continue;   // 구간 제목 줄
+            if (id == startId) inRange = true;
+            if (!inRange) continue;
+
+            scenarioData.steps.Add(new ScenarioStep
+            {
+                stepType = ScenarioStepType.Dialogue,
+                dialogueId = id
+            });
+            stepFoldouts.Add(false);   // 추가된 Step은 접어서 보여줌
+            added++;
+
+            if (id == endId)
+            {
+                foundEnd = true;
+                break;
+            }
+        }
+
+        if (added == 0)
+            Debug.LogWarning($"[ScenarioEditor] 시작 ID를 찾지 못했어요: {startId}");
+        else if (!foundEnd)
+            Debug.LogWarning($"[ScenarioEditor] 끝 ID를 찾지 못해서 CSV 끝까지 {added}개를 추가했어요. 확인해 주세요.");
+        else
+            Debug.Log($"[ScenarioEditor] {startId} ~ {endId} : 대사 Step {added}개 추가");
+
+        EditorUtility.SetDirty(scenarioData);
+    }
+
     private void DrawStepFields(ScenarioStep step)
     {
         switch (step.stepType)
@@ -179,6 +264,7 @@ public class ScenarioDataEditor : Editor
                 DrawChoices(step);
                 break;
 
+            case ScenarioStepType.BackgroundChange:
             case ScenarioStepType.CGShow:
                 step.cgSprite =
                     (Sprite)EditorGUILayout.ObjectField(

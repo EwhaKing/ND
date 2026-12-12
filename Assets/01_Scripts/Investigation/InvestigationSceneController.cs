@@ -25,6 +25,11 @@ public class InvestigationSceneController : MonoBehaviour
     [SerializeField]
     private InvestigationStageData chapter1RoomData;
 
+    [Header("Stage 3")]
+    [SerializeField] private InvestigationStageData chapter1ClassroomAData;   // 1차 탐색 (일반 교실)
+    [SerializeField] private InvestigationStageData chapter1ClassroomBData;   // 2차 탐색 (왜곡된 교실)
+    [SerializeField] private InvestigationStageData chapter1StairsData;       // 옥상 계단 (열쇠)
+
     private GameObject currentStageObject;
 
     private void Start()
@@ -64,6 +69,15 @@ public class InvestigationSceneController : MonoBehaviour
 
             case GameFlowStep.Chapter1Stage2InvestigationRoom:
                 return chapter1RoomData;
+
+            case GameFlowStep.Chapter1Stage3InvestigationA:
+                return chapter1ClassroomAData;
+
+            case GameFlowStep.Chapter1Stage3InvestigationB:
+                return chapter1ClassroomBData;
+
+            case GameFlowStep.Chapter1Stage3InvestigationStairs:
+                return chapter1StairsData;
 
             default:
                 return null;

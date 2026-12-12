@@ -27,6 +27,8 @@ public class ItemSlotUI : MonoBehaviour, IPointerClickHandler
         if (currentClueData != null && currentClueData.clueIcon != null)
         {
             iconImage.sprite = currentClueData.clueIcon;
+            iconImage.sprite = currentClueData.clueIcon;iconImage.preserveAspect = true;
+
             iconImage.gameObject.SetActive(true);
 
             // 아이템이 있으면 버튼 상호작용 활성화

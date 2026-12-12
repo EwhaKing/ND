@@ -43,7 +43,9 @@ public enum ScenarioStepType
     CGShow,
     CGHide,
     Fade,
-    Animation
+    Animation,
+    BackgroundChange,
+    Shake
 }
 
 /// <summary>
@@ -104,6 +106,12 @@ public class ScenarioStep
     public bool waitForCompletion = true; //애니메이션이 끝날 때까지 대사/다음 연출을 멈출지 여부
     public float animwaitSeconds = 0.2f;      // 재생 완료 후 화면을 유지하며 멈춰있을 대기 시간
     public float animfadeDuration = 0f;     // 암전(FadeOut)에 걸리는 시간
+
+
+    [Header("Shake")]
+    public float shakeDuration = 0.4f;   // 흔들리는 시간(초)
+    public float shakeStrength = 12f;    // 흔들림 세기(픽셀)
+    public bool waitForShake = false;    // true면 흔들림이 끝날 때까지 다음 대사를 기다림
 }
 
 /// <summary>

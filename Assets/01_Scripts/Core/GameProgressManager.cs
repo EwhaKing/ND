@@ -59,6 +59,7 @@ public class GameProgressManager : MonoBehaviour
     [SerializeField] private string refutationSceneName = "RefutationScene";
     [SerializeField] private string judgeSceneName = "JudgeScene";
     [SerializeField] private string miniGameSceneName = "MiniGameScene";
+    [SerializeField] private string puzzleSceneName = "PuzzleScene";
 
     // (이제 로드에서는 사용하지 않음: 시나리오는 currentStep 으로 결정한다. 기존 Inspector 값 보존용)
     [SerializeField] private List<ScenarioData> scenarioList;
@@ -139,9 +140,9 @@ public class GameProgressManager : MonoBehaviour
         flowTable[GameFlowStep.Judgment] =
             new FlowNode(judgeSceneName, GameFlowStep.None);
 
-        // 논파 1-1 (실패는 RefutationRunner가 씬 안에서 재도전)
+        // <Ch1-1-b>는 논파 씬 안(ref_02, ref_03)에서 재생 → 바로 미니게임으로
         flowTable[GameFlowStep.Refutation] =
-            new FlowNode(refutationSceneName, GameFlowStep.Chapter1Stage1Refutation1SuccessDialogue);
+            new FlowNode(refutationSceneName, GameFlowStep.MiniGame);
 
         // <Ch1-1-b> → 스마트폰 미니게임
         flowTable[GameFlowStep.Chapter1Stage1Refutation1SuccessDialogue] =
@@ -165,9 +166,40 @@ public class GameProgressManager : MonoBehaviour
         flowTable[GameFlowStep.Chapter1Stage2Refutation] =
             new FlowNode(refutationSceneName, GameFlowStep.Chapter1Stage2RefutationSuccessDialogue);
 
-        // Stage3 미정 → 지금은 로비
+        // [시연 빌드] 스테이지3 리소스가 나오기 전까지 스테이지2 끝에서 로비로
         flowTable[GameFlowStep.Chapter1Stage2RefutationSuccessDialogue] =
             new FlowNode(chatSceneName, GameFlowStep.None);
+
+        // ── 스테이지 3. 끊어진 우정 ──
+        flowTable[GameFlowStep.Chapter1Stage3IntroDialogue] =               // 3-00 비 내리는 교실
+            new FlowNode(chatSceneName, GameFlowStep.Chapter1Stage3InvestigationA);
+        flowTable[GameFlowStep.Chapter1Stage3InvestigationA] =              // 1차 탐색 E01~E06
+            new FlowNode(findSceneName, GameFlowStep.Chapter1Stage3RefutationIntroDialogue);
+        flowTable[GameFlowStep.Chapter1Stage3RefutationIntroDialogue] =     // 3-02 탐색 A 완료
+            new FlowNode(chatSceneName, GameFlowStep.Chapter1Stage3Refutation1);
+        flowTable[GameFlowStep.Chapter1Stage3Refutation1] =                 // 논파 1·2
+            new FlowNode(refutationSceneName, GameFlowStep.Chapter1Stage3RevealDialogue);
+        flowTable[GameFlowStep.Chapter1Stage3RevealDialogue] =              // 중간 반전 + 3-05
+            new FlowNode(chatSceneName, GameFlowStep.Chapter1Stage3InvestigationB);
+        flowTable[GameFlowStep.Chapter1Stage3InvestigationB] =              // 2차 탐색 E07, E08
+            new FlowNode(findSceneName, GameFlowStep.Chapter1Stage3FinalRefutationDialogue);
+        flowTable[GameFlowStep.Chapter1Stage3FinalRefutationDialogue] =     // 3-06 마지막 논파 진입
+            new FlowNode(chatSceneName, GameFlowStep.Chapter1Stage3Refutation2);
+        flowTable[GameFlowStep.Chapter1Stage3Refutation2] =                 // 논파 3
+            new FlowNode(refutationSceneName, GameFlowStep.Chapter1Stage3ClearDialogue);
+        flowTable[GameFlowStep.Chapter1Stage3ClearDialogue] =               // 3-08 끊어진 실
+            new FlowNode(chatSceneName, GameFlowStep.Chapter1Stage3InvestigationStairs);
+        flowTable[GameFlowStep.Chapter1Stage3InvestigationStairs] =         // 3-09 계단, 열쇠로 옥상문
+            new FlowNode(findSceneName, GameFlowStep.Chapter1Stage4IntroDialogue);
+
+        // ── 스테이지 4. 다시, 옥상 ──
+        flowTable[GameFlowStep.Chapter1Stage4IntroDialogue] =               // ST4-00
+            new FlowNode(chatSceneName, GameFlowStep.Chapter1Stage4Puzzle);
+        flowTable[GameFlowStep.Chapter1Stage4Puzzle] =                      // ST4-01 기억 재구성
+            new FlowNode(puzzleSceneName, GameFlowStep.Chapter1Stage4MemoryDialogue);
+        flowTable[GameFlowStep.Chapter1Stage4MemoryDialogue] =              // ST4-02~05
+            new FlowNode(chatSceneName, GameFlowStep.Judgment);
+        // Judgment(심판) → 로비 는 위쪽 줄 그대로 사용
 
         // 예전 세이브 호환용
         flowTable[GameFlowStep.Stage2Intro] =
@@ -519,6 +551,21 @@ public class GameProgressManager : MonoBehaviour
                 return "챕터 1 - 유정의 방";
             case GameFlowStep.Chapter1Stage2Refutation:
                 return "챕터 1 - 스테이지 2 논파";
+            case GameFlowStep.Chapter1Stage3IntroDialogue:
+            case GameFlowStep.Chapter1Stage3InvestigationA:
+            case GameFlowStep.Chapter1Stage3RefutationIntroDialogue:
+            case GameFlowStep.Chapter1Stage3Refutation1:
+            case GameFlowStep.Chapter1Stage3RevealDialogue:
+            case GameFlowStep.Chapter1Stage3InvestigationB:
+            case GameFlowStep.Chapter1Stage3FinalRefutationDialogue:
+            case GameFlowStep.Chapter1Stage3Refutation2:
+            case GameFlowStep.Chapter1Stage3ClearDialogue:
+            case GameFlowStep.Chapter1Stage3InvestigationStairs:
+                return "챕터 1 - 스테이지 3";
+            case GameFlowStep.Chapter1Stage4IntroDialogue:
+            case GameFlowStep.Chapter1Stage4Puzzle:
+            case GameFlowStep.Chapter1Stage4MemoryDialogue:
+                return "챕터 1 - 스테이지 4";
             case GameFlowStep.None:
                 return "프롤로그";
             default:
@@ -601,4 +648,21 @@ public enum GameFlowStep
     // ── 새로 추가 ──
     Chapter1Stage2InvestigationRoom = 15,         // 유정의 방 탐색
     Chapter1Stage2Refutation = 16,                // 논파 2-1
+
+    // ── 스테이지 3 ──
+    Chapter1Stage3IntroDialogue = 17,             // 3-00 비 내리는 교실
+    Chapter1Stage3InvestigationA = 18,            // 1차 탐색
+    Chapter1Stage3RefutationIntroDialogue = 19,   // 3-02
+    Chapter1Stage3Refutation1 = 20,               // 논파 1·2
+    Chapter1Stage3RevealDialogue = 21,            // 중간 반전 + 3-05
+    Chapter1Stage3InvestigationB = 22,            // 2차 탐색
+    Chapter1Stage3FinalRefutationDialogue = 23,   // 3-06
+    Chapter1Stage3Refutation2 = 24,               // 논파 3
+    Chapter1Stage3ClearDialogue = 25,             // 3-08
+    Chapter1Stage3InvestigationStairs = 26,       // 3-09 계단
+
+    // ── 스테이지 4 ──
+    Chapter1Stage4IntroDialogue = 27,             // ST4-00
+    Chapter1Stage4Puzzle = 28,                    // ST4-01 기억 재구성
+    Chapter1Stage4MemoryDialogue = 29,            // ST4-02~05
 }

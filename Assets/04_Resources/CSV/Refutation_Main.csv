@@ -1,20 +1,110 @@
 id,character,dialogue,expression,standName,isWeakPoint,correctEvidenceId
-ref_01,유정,"쌤, 그럼 쌤이 저를 돌려보내주실 수 있는 거예요?",,yujeong,,
-ref_01,나,아무래도 그런 모양인데….,,player,,
-ref_01,유정,그럼 빨리 돌려보내주세요!,,yujeong,,
+ref_01,유정,"쌤, 그럼 쌤이 저를 돌려보내주실 수 있는 거예요?",yujeong05,yujeong,,
+ref_01,나,아무래도 그런 모양인데….,player01,player,,
+ref_01,유정,그럼 빨리 돌려보내주세요!,yujeong06,yujeong,,
 
-S1R1_01,유정,빈혈 때문에 어지러워서,,yujeong,FALSE,
-S1R1_02,유정,실수로 발을 헛디뎠단 말이에요!,,yujeong,TRUE,C1_Roof_Slipper
-S1R1_03,유정,이대로 죽을 수는 없어요!,,yujeong,FALSE,
+S1R1_01,유정,빈혈 때문에 어지러워서,yujeong06,yujeong,FALSE,
+S1R1_02,유정,실수로 발을 헛디뎠단 말이에요!,yujeong06,yujeong,TRUE,C1_Roof_Slipper
+S1R1_03,유정,이대로 죽을 수는 없어요!,yujeong06,yujeong,FALSE,
 
-ref_02,나,발을 헛디뎠다기엔 실내화가 지나치게 가지런하게 놓여있었어. 이건 어떻게 설명할 거지?,,player,,
-ref_02,유정,…알겠어요. 인정할게요. 순간적으로 죽고 싶었던 건 맞아요. 그렇지만 제게는 꼭 집에 돌아가야 할 이유가 있어요.,,yujeong,,
-ref_02,나,이유?,,player,,
-ref_02,유정,아빠가 집에서 기다리고 있단 말이에요!,,yujeong,,
+ref_02,나,발을 헛디뎠다기엔 실내화가 지나치게 가지런하게 놓여있었어.,player04,player,,
+ref_02,나,이건 어떻게 설명할 거지?,,player,,
+ref_02,유정,…알겠어요. 인정할게요. 순간적으로 죽고 싶었던 건 맞아요.,yujeong05,yujeong,,
+ref_02,유정,그렇지만 제게는 꼭 집에 돌아가야 할 이유가 있어요.,yujeong06,yujeong,,
+ref_02,나,이유?,player03,player,,
+ref_02,유정,아빠가 집에서 기다리고 있단 말이에요!,yujeong06,yujeong,,
 
-ref_03,나,아빠가 기다리신다고?,,,,
-ref_03,유정,"네, 그것도 오늘은 치킨을 사오시기로 했단 말이에요!",,,,
-ref_03,유정,못 믿겠으면 제 폰을 확인해보세요! 증거도 있어요!,,,,
+ref_03,나,아빠가 기다리신다고?,player02,player,,
+ref_03,유정,"네, 그것도 오늘은 치킨을 사오시기로 했단 말이에요!",yujeong05,yujeong,,
+ref_03,유정,못 믿겠으면 제 폰을 확인해보세요! 증거도 있어요!,,yujeong,,
 ref_03,나,네 폰?,,,,
-ref_03,유정,"아, 아까 주운 새 폰 있잖아요!",,,,
+ref_03,유정,"아, 아까 주운 새 폰 있잖아요!",,yujeong,,
 ref_03,,유정이 잠금을 해제해준다.,,,,
+
+S2_intro,나,유정아.,player02,player
+S2_intro,유정,네?,yujeong01,yujeong
+S2_intro,나,몇 가지 궁금한 게 있는데 물어봐도 될까?,player04,player
+S2_intro,유정,뭔데요?,,yujeong
+S2_intro,나,네 아버지에 관한 이야기야.,,player
+S2_intro,유정,우리 아빠요?,yujeong03,yujeong
+S2_intro,유정,우리 아빠 진짜 멋있는데!,,yujeong
+S2_intro,유정,뭐부터 알려드릴까요?,yujeong02,yujeong
+S2_intro,나,…,player00,player
+S2_intro,나,조사하면서 느꼈던 위화감들.,,
+S2_intro,나,이 아이의 이야기와 맞지 않는 부분이 분명히 존재한다.,,
+
+S2A_01,유정,우리 아빠 엄청 멋있어요!,yujeong02,yujeong,FALSE,
+S2A_02,유정,"키도 크고, 힘도 세고!",yujeong02,yujeong,FALSE,
+S2A_03,유정,매일 멋진 정장을 입고 출근하세요!,yujeong02,yujeong,TRUE,C1_Room_Workgloves
+S2A_04,유정,일하는 모습은 쌤도 한번 보셔야 하는데!,yujeong02,yujeong,FALSE,
+
+S2A_ok,나,정장을 입고 출근하신다고?,player00,player
+S2A_ok,유정,네!,yujeong03,yujeong
+S2A_ok,나,그럼 이 장갑은 언제 사용하시는 거니?,player04,player
+S2A_ok,유정,음…,yujeong01,yujeong
+S2A_ok,유정,가끔 집에서 뭐 고치실 때요!,yujeong03,yujeong
+S2A_ok,나,집에서 이걸 쓰신다고?,,player
+S2A_ok,유정,네! 아빠가 손재주가 엄청 좋거든요.,,yujeong
+S2A_ok,나,그런데 시멘트까지 묻어 있네.,,player
+S2A_ok,나,같은 장갑을 얼마나 오래 쓰셨는지 손끝도 다 해져 있고.,player02,player
+S2A_ok,유정,…,yujeong01,yujeong
+S2A_ok,나,아버지께서는 건설 현장에서 일하시는 거 아니야?,,player
+S2A_ok,유정,…,,yujeong
+S2A_ok,나,유정아?,player03,player
+S2A_ok,유정,…맞아요.,yujeong05,yujeong
+S2A_ok,유정,아빠는 아침마다 일하러 가세요.,,yujeong
+S2A_ok,유정,엄청 일찍 나가셔서 얼굴도 못 볼 때가 많고…,,yujeong
+S2A_ok,유정,그치만 우리 아빠 멋있는 건 진짜예요!,yujeong03,yujeong
+S2A_ok,나,…,player00,player
+S2A_ok,나,그래. 그건 나도 그렇게 생각해.,player05,player
+S2A_ok,유정,……헤헤.,yujeong02,yujeong
+
+S2B_01,유정,저는 아빠가 주신 돈으로 매일 밥 잘 먹고 다닌단 말이에요!,yujeong03,yujeong,TRUE,C1_Room_Cuprm
+
+S2B_ok,나,"유정아, 저 컵라면들은 누가 먹은 거야?",player04,player
+S2B_ok,유정,제가 먹었는데요?,yujeong04,yujeong
+S2B_ok,나,너 혼자서?,,player
+S2B_ok,유정,네. 제가 라면을 좀 좋아해서…,yujeong01,yujeong
+S2B_ok,나,그런데 왜 그렇게 깨끗하게 씻어둔 거야?,,player
+S2B_ok,유정,…,yujeong05,yujeong
+S2B_ok,유정,냄새나니까요.,,yujeong
+S2B_ok,나,냄새?,player03,player
+S2B_ok,유정,아빠가 알잖아요.,,yujeong
+S2B_ok,나,…,player00,player
+S2B_ok,유정,저 밥 사 먹으라고 돈 주고 가셨는데…,,yujeong
+S2B_ok,유정,라면만 먹은 거 알면 속상해하실 거 아니에요.,,yujeong
+S2B_ok,나,돈은 어디에 쓰고?,player02,player
+S2B_ok,유정,…그냥 좀 모으려고요.,yujeong01,yujeong
+S2B_ok,유정,사고 싶은 게 있어서.,,yujeong
+S2B_ok,나,그랬구나.,player00,player
+S2B_ok,유정,근데 라면 좋아하는 건 진짜예요!,yujeong03,yujeong
+
+S2C_01,유정,이거 보세요!,yujeong03,yujeong,FALSE,
+S2C_02,유정,저 생일 케이크랑 새 신발도 전부 제 거예요!,,yujeong,TRUE,C1_Room_Sneakers
+S2C_03,유정,부럽죠?,yujeong02,yujeong,FALSE,
+
+S2C_mid,나,저 신발도 네 거라고?,player04,player
+S2C_mid,유정,네!,yujeong03,yujeong
+S2C_mid,나,네 발 사이즈가 280mm나 되니?,,player
+S2C_mid,유정,…,yujeong01,yujeong
+S2C_mid,유정,제가 원래 신발 큰 걸 좋아하거든요!,yujeong03,yujeong
+S2C_mid,나,저 정도면 걸어 다니기도 힘들 것 같은데.,player01,player
+S2C_mid,나,아무리 봐도 네가 받은 선물 같지는 않은데.,,player
+
+S2C_05,유정,진짜 아빠가 저한테 사주신 거라니까요!,yujeong05,yujeong,TRUE,C1_Room_Letter
+
+S2C_ok,나,베개 밑에서 이런 편지를 발견했어.,player00,player
+S2C_ok,유정,…!,yujeong06,yujeong
+S2C_ok,나,신발을 사려고 돈을 모았다고 적혀 있던데.,player04,player
+S2C_ok,나,케이크는 상하가 사줬다고 하고.,player02,player
+S2C_ok,유정,…,yujeong05,yujeong
+S2C_ok,나,선물을 받은 건 네가 아니야.,player04,player
+S2C_ok,나,오히려 네가 누군가에게 선물을 주려고 했던 거지.,,player
+S2C_ok,유정,…,,yujeong
+S2C_ok,나,아버지께 드리려고 준비한 거였니?,,player
+S2C_ok,유정,…네.,,yujeong
+S2C_ok,유정,아빠 생일이었거든요.,yujeong01,yujeong
+S2C_ok,유정,상하랑 같이 준비했어요.,,yujeong
+S2C_ok,나,그랬구나.,player00,player
+S2C_ok,유정,맨날 구멍 난 신발만 신고 다니길래…,,yujeong
+S2C_ok,유정,이번엔 꼭 새 신발 사주고 싶었어요.,yujeong05,yujeong

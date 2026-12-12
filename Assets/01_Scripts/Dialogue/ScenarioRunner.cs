@@ -1,3 +1,4 @@
+using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,6 +54,10 @@ public class ScenarioRunner : MonoBehaviour
 
     [Header("CG")]
     [SerializeField] private CGController cgController;
+    [SerializeField] private Image backgroundImage;   // ChatScene의 Background 오브젝트
+
+    [SerializeField] private RectTransform[] shakeTargets;   // 흔들 대상 (Background, 스탠딩 등)
+    private bool isShaking;
 
     [Header("Fade")]
     [SerializeField] private Fade fadeController;
@@ -187,6 +192,9 @@ public class ScenarioRunner : MonoBehaviour
 
             if (past.stepType == ScenarioStepType.StandingShow) ShowStanding(past);
             else if (past.stepType == ScenarioStepType.StandingHide) HideStanding();
+            else if (past.stepType == ScenarioStepType.BackgroundChange &&
+                     backgroundImage != null && past.cgSprite != null)
+                backgroundImage.sprite = past.cgSprite;
         }
 
         for (currentStepIndex = startStepIndex;
@@ -277,6 +285,17 @@ public class ScenarioRunner : MonoBehaviour
 
             case ScenarioStepType.Animation:
                 yield return ShowAnimation(step);
+                break;
+
+            case ScenarioStepType.BackgroundChange:
+                yield return ChangeBackground(step);
+                break;
+    
+            case ScenarioStepType.Shake:
+                if (step.waitForShake)
+                    yield return ShakeRoutine(step.shakeDuration, step.shakeStrength);
+                else
+                    StartCoroutine(ShakeRoutine(step.shakeDuration, step.shakeStrength));   // 흔들리면서 바로 다음 대사 진행
                 break;
 
             default:
@@ -595,6 +614,64 @@ public class ScenarioRunner : MonoBehaviour
             dialogueManager.ShowDialogueUI();
         }
     }*/
+
+    /// 배경·스탠딩을 잠깐 흔든다. 점점 약해지며 원래 위치로 돌아옴
+    private IEnumerator ShakeRoutine(float duration, float strength)
+    {
+        if (isSkipping || isShaking || shakeTargets == null || shakeTargets.Length == 0) yield break;
+
+        isShaking = true;
+
+        Vector2[] basePos = new Vector2[shakeTargets.Length];
+        for (int i = 0; i < shakeTargets.Length; i++)
+            if (shakeTargets[i] != null) basePos[i] = shakeTargets[i].anchoredPosition;
+
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float damper = 1f - Mathf.Clamp01(t / duration);
+            Vector2 offset = UnityEngine.Random.insideUnitCircle * strength * damper;
+
+            for (int i = 0; i < shakeTargets.Length; i++)
+                if (shakeTargets[i] != null) shakeTargets[i].anchoredPosition = basePos[i] + offset;
+
+            yield return null;
+        }
+
+        for (int i = 0; i < shakeTargets.Length; i++)
+            if (shakeTargets[i] != null) shakeTargets[i].anchoredPosition = basePos[i];
+
+        isShaking = false;
+    }
+
+    /// 배경을 페이드아웃 → 교체 → 페이드인
+    private IEnumerator ChangeBackground(ScenarioStep step)
+    {
+        if (backgroundImage == null) { Debug.LogError("Background Image가 연결되지 않았습니다."); yield break; }
+        if (step.cgSprite == null) { Debug.LogError("BackgroundChange Step에 배경 Sprite가 없습니다."); yield break; }
+
+        if (isSkipping || fadeController == null)
+        {
+            backgroundImage.sprite = step.cgSprite;
+            yield break;
+        }
+
+        if (dialogueManager != null) dialogueManager.HideDialogueUI();
+
+        bool done = false;
+        fadeController.FadeOut(-1f, 0f, () => done = true);
+        yield return new WaitUntil(() => done);
+
+        backgroundImage.sprite = step.cgSprite;
+
+        done = false;
+        fadeController.FadeIn(-1f, 0f, () => done = true);
+        yield return new WaitUntil(() => done);
+
+        if (dialogueManager != null) dialogueManager.ShowDialogueUI();
+    }
+
     private IEnumerator ShowCG(ScenarioStep step)
     {
         if (cgController == null)

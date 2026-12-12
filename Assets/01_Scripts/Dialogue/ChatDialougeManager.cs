@@ -1,3 +1,4 @@
+using UnityEngine.EventSystems;
 using System;
 using System.Collections;
 using TMPro;
@@ -65,6 +66,12 @@ public class ChatDialogueManager : MonoBehaviour
     private bool isTyping;
     private bool canProceed;
 
+    [Header("키보드 진행")]
+    [Tooltip("이 중 하나라도 열려 있으면 Space로 대사를 넘기지 않음 (메뉴, 로그, 저장/불러오기 창 등)")]
+    [SerializeField] private GameObject[] blockingPanels;
+
+    private int lastAdvanceFrame = -1;   // 같은 프레임에 두 번 넘어가는 것 방지
+
     private string currentFullText;
 
     private Coroutine typingCoroutine;
@@ -130,8 +137,31 @@ public class ChatDialogueManager : MonoBehaviour
         StartDialogue(singleLine, finishedCallback);
     }
 
+    private void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Space)) return;
+
+        // 대화창이 꺼져 있으면(CG, 페이드, 선택지 등) 무시
+        if (dialogueRoot != null && !dialogueRoot.activeInHierarchy) return;
+
+        // 메뉴·로그·저장 창이 열려 있으면 무시
+        if (blockingPanels != null)
+        {
+            foreach (GameObject panel in blockingPanels)
+                if (panel != null && panel.activeInHierarchy) return;
+        }
+
+        // 마지막으로 누른 버튼이 Space로 다시 눌리지 않게 선택 해제
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+
+        OnDialogueClicked();
+    }
+
     public void OnDialogueClicked()
     {
+        if (Time.frameCount == lastAdvanceFrame) return;
+        lastAdvanceFrame = Time.frameCount;  
+
         if (isTyping)
         {
             CompleteTypingImmediately();
