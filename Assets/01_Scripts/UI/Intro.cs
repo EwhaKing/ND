@@ -82,22 +82,6 @@ public class Intro : MonoBehaviour
         }
     }
 
-    public void OpenCollectionPopup()
-    {
-        if (collectionPopup != null)
-        {
-            collectionPopup.SetActive(true);
-        }
-    }
-
-    public void CloseCollectionPopup()
-    {
-        if (collectionPopup != null)
-        {
-            collectionPopup.SetActive(false);
-        }
-    }
-
     public void GameExit()
     {
     #if UNITY_EDITOR
