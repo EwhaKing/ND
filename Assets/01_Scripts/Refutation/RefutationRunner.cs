@@ -30,7 +30,6 @@ public class RefutationRunner : MonoBehaviour
     [SerializeField] private List<StageMapping> stageMappings;
 
     private RefutationData currentStageData;
-    private int currentStepIndex = 0;
 
     private void Start()
     {
@@ -81,42 +80,52 @@ public class RefutationRunner : MonoBehaviour
             refutationManager.InitializeDatabase(currentStageData);
         }
 
-        currentStepIndex = 0;
-        ExecuteCurrentStep();
+        RunSteps(currentStageData.steps, 0, () => FinishStage(true));
     }
 
-    private void ExecuteCurrentStep()
+    /// steps를 index부터 순서대로 실행하고, 모두 끝나면 onComplete 호출
+    /// (본편 연출과 실패 연출이 함께 사용)
+    private void RunSteps(List<RefutationStep> steps, int index, Action onComplete, bool isFailSequence = false)
     {
-        if (currentStepIndex >= currentStageData.steps.Count)
+        if (steps == null || index >= steps.Count)
         {
-            FinishStage(true);
+            onComplete?.Invoke();
             return;
         }
 
-        RefutationStep step = currentStageData.steps[currentStepIndex];
+        RefutationStep step = steps[index];
+        Action next = () => RunSteps(steps, index + 1, onComplete, isFailSequence);
 
         switch (step.stepType)
         {
             case RefutationStepType.Fade:
                 if (fadeController != null)
-                    fadeController.FadeIn(step.fadeDuration, 0f, GoNextStep);
+                    fadeController.FadeIn(step.fadeDuration, 0f, next);
                 else
-                    GoNextStep();
+                    next();
                 break;
 
             case RefutationStepType.StandingShow:
                 if (standingController != null && step.stands != null)
                     standingController.SetSprite(step.stands);
-                GoNextStep();
+                next();
                 break;
 
             case RefutationStepType.DialogueGroup:
                 if (generalDialogueGroup != null) generalDialogueGroup.SetActive(true);
                 if (refutationUIGroup != null) refutationUIGroup.SetActive(false);
-                RunDialogueGroupStep(step.dialogueGroupId);
+                RunDialogueGroupStep(step.dialogueGroupId, next);
                 break;
 
             case RefutationStepType.RefutationGame:
+                // 실패 연출 안에서 논파를 다시 시작하면 흐름이 중첩되므로 건너뜀
+                if (isFailSequence)
+                {
+                    Debug.LogWarning("[RefutationRunner] failSteps의 RefutationGame 단계는 무시합니다.");
+                    next();
+                    break;
+                }
+
                 if (generalDialogueGroup != null) generalDialogueGroup.SetActive(false);
                 if (refutationUIGroup != null) refutationUIGroup.SetActive(true);
 
@@ -124,43 +133,38 @@ public class RefutationRunner : MonoBehaviour
                 {
                     refutationManager.StartRefutation(
                         step.testimonyIds,
-                        onSuccess: GoNextStep,
-                        onFail: OnRefutationGameFailed
+                        onSuccess: next,
+                        // 실패 연출 후 같은 논파 Step부터 재도전
+                        onFail: () => RunFailSteps(step, () => RunSteps(steps, index, onComplete))
                     );
                 }
                 else
                 {
-                    GoNextStep();
+                    next();
                 }
                 break;
 
             case RefutationStepType.CGShow:
                 if (cgController != null && step.cgSprite != null)
-                    cgController.Show(step.cgSprite, GoNextStep);
+                    cgController.Show(step.cgSprite, next);
                 else
-                    GoNextStep();
+                    next();
                 break;
 
             case RefutationStepType.MiniGame:
                 Debug.LogWarning("[RefutationRunner] 미니게임 단계 호출");
-                GoNextStep();
+                next();
                 break;
         }
     }
 
-    private void GoNextStep()
-    {
-        currentStepIndex++;
-        ExecuteCurrentStep();
-    }
-
-    private void RunDialogueGroupStep(string groupId)
+    private void RunDialogueGroupStep(string groupId, Action onComplete)
     {
         var rawDataList = refutationDatabase != null ? refutationDatabase.GetDialogueGroup(groupId) : null;
 
         if (rawDataList == null || rawDataList.Count == 0)
         {
-            GoNextStep();
+            onComplete?.Invoke();
             return;
         }
 
@@ -170,11 +174,11 @@ public class RefutationRunner : MonoBehaviour
             dialogueManager.ShowDialogueUI();
             
             // 대사를 한 줄씩 순차적으로 재생하며 스탠딩 강조를 제어합니다.
-            PlayDialogueLine(rawDataList, 0, GoNextStep);
+            PlayDialogueLine(rawDataList, 0, onComplete);
         }
         else
         {
-            GoNextStep();
+            onComplete?.Invoke();
         }
     }
 
@@ -216,29 +220,18 @@ public class RefutationRunner : MonoBehaviour
         }
     }
 
-    /// 논파 실패 (목숨 소진): 실패 공통 스크립트 → 현재 논파 시작 지점에서 재도전
+    /// 논파 실패 (목숨 소진): 실패 연출 → 실패한 논파 지점에서 재도전
     /// (획득한 단서와 앞선 논파 진행은 유지)
-    private void OnRefutationGameFailed()
+    private void RunFailSteps(RefutationStep failedStep, Action retry)
     {
-        Debug.Log($"[RefutationRunner] 논파 실패 → {currentStepIndex}번 Step부터 재도전");
+        Debug.Log("[RefutationRunner] 논파 실패 → 실패 연출 후 재도전");
+        RunSteps(GetFailSteps(failedStep), 0, retry, true);
+    }
 
-        var failLines = (refutationDatabase != null && currentStageData != null)
-            ? refutationDatabase.GetDialogueGroup(currentStageData.failDialogueGroupId)
-            : null;
-
-        // currentStepIndex는 그대로 → 실패한 논파 Step을 다시 실행
-        if (failLines == null || failLines.Count == 0 || dialogueManager == null)
-        {
-            ExecuteCurrentStep();
-            return;
-        }
-
-        if (generalDialogueGroup != null) generalDialogueGroup.SetActive(true);
-        if (refutationUIGroup != null) refutationUIGroup.SetActive(false);
-
-        dialogueManager.gameObject.SetActive(true);
-        dialogueManager.ShowDialogueUI();
-        PlayDialogueLine(failLines, 0, ExecuteCurrentStep);
+    // 논파별 실패 연출이 필요해지면 이 메서드만 수정
+    private List<RefutationStep> GetFailSteps(RefutationStep failedStep)
+    {
+        return currentStageData.failSteps; // 지금은 모든 논파 공통
     }
 
     private void FinishStage(bool isSuccess)
