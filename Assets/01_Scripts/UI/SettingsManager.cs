@@ -1,3 +1,4 @@
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Audio;
@@ -5,8 +6,10 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using TMPro;
 
+
 public class SettingsManager : MonoBehaviour
 {
+    public static SettingsManager Instance { get; private set; }
     [SerializeField] GameObject panel;
     [SerializeField] Button backButton;
 
@@ -30,6 +33,16 @@ public class SettingsManager : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null)   // 이미 있으면 새로 생긴 것은 삭제
+        {
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+
         for (int i = 0; i < tabs.Length; i++)
         {
             int index = i;
@@ -66,6 +79,8 @@ public class SettingsManager : MonoBehaviour
 
         ApplyScreen();
         ShowTab(0);
+
+        panel.SetActive(false);  
         
     }
 
@@ -135,5 +150,14 @@ public class SettingsManager : MonoBehaviour
         var entry = new EventTrigger.Entry { eventID = type };
         entry.callback.AddListener(_ => action());
         trigger.triggers.Add(entry);
+    }
+
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        foreach (var root in scene.GetRootGameObjects())
+            foreach (var button in root.GetComponentsInChildren<Button>(true))
+                if (button.name == "SettingsButton")
+                    button.onClick.AddListener(Open);
     }
 }
