@@ -236,7 +236,7 @@ public class RefutationManager : MonoBehaviour
         if (generalDialogueGroup != null) generalDialogueGroup.SetActive(false);
         if (refutationUIGroup != null) refutationUIGroup.SetActive(true);
 
-        if (refutationArrowsUI != null) refutationArrowsUI.SetActive(false);
+        if (refutationArrowsUI != null) refutationArrowsUI.SetActive(true);
         ShowCurrentLine();
     }
 
