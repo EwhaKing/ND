@@ -143,6 +143,12 @@ public class InventoryManager : MonoBehaviour
         acquiredItems.Add(itemData);
         acquiredItemsDict[itemData.clueID] = itemData;
 
+        // 새 단서 획득 효과음 (팝업과 같은 프레임에 재생)
+        if (SFXPlayer.Instance != null)
+        {
+            SFXPlayer.Instance.PlayItemGet();
+        }
+
         if (GameProgressManager.Instance != null)
         {
             GameProgressManager.Instance.RegisterClue(itemData);

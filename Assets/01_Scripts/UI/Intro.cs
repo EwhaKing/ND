@@ -29,24 +29,19 @@ public class Intro : MonoBehaviour
     [SerializeField] private GameObject settingPopup;
     [SerializeField] private GameObject collectionPopup;
 
-    [SerializeField] private GameObject saveLoadPanel; // 씬의 SaveLoad 패널 오브젝트
-    [SerializeField] private SaveLoad saveLoadUI;       // SaveLoad 스크립트 컴포넌트
-
+    [SerializeField] private GameObject saveLoadPrefab;   // Project 창의 SaveLoad 프리팹
+    [SerializeField] private Transform canvasTransform;   // 로비의 Canvas
     // [이어하기] 버튼 클릭 시 호출할 메서드
     public void GameContinue()
     {
-        if (saveLoadPanel != null && saveLoadUI != null)
+        if (saveLoadPrefab == null || canvasTransform == null)
         {
-            // 1. 패널 활성화
-            saveLoadPanel.SetActive(true);
+            Debug.LogWarning("SaveLoad 프리팹 또는 Canvas가 연결되지 않았습니다.");
+            return;
+        }
 
-            // 2. Load 모드로 UI 초기화 및 데이터 갱신
-            saveLoadUI.Initialize(SaveLoadType.Load);
-        }
-        else
-        {
-            Debug.LogWarning("SaveLoadPanel 또는 SaveLoad 컴포넌트가 연결되지 않았습니다.");
-        }
+        var go = Instantiate(saveLoadPrefab, canvasTransform);
+        go.GetComponent<SaveLoad>().Initialize(SaveLoadType.Load);
     }
 
 

@@ -43,6 +43,7 @@ GameObject:
   m_Component:
   - component: {fileID: 28347866629172783}
   - component: {fileID: 1231478902027591311}
+  - component: {fileID: 2404722436111919770}
   m_Layer: 0
   m_Name: SFXPlayer
   m_TagString: Untagged
@@ -80,7 +81,7 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -162,6 +163,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2404722436111919770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5637069465955615840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2edbf0ec4b93cb449b14001c5f28b1fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXPlayer
+  itemGetClip: {fileID: 8300000, guid: 837f40217c20c5d40ae41f2d7a3202ce, type: 3}
 --- !u!1 &8993099922188996699
 GameObject:
   m_ObjectHideFlags: 0

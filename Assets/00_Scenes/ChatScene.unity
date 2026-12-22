@@ -281,6 +281,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Audio
       objectReference: {fileID: 0}
+    - target: {fileID: 6676873075835535017, guid: 679a642e36f6eab4ca6297a948cd0de9, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: b5b66c874b7360b41863ded6a1774744, type: 3}
     - target: {fileID: 9195118822321558428, guid: 679a642e36f6eab4ca6297a948cd0de9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1366.0299
@@ -884,6 +888,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7528481e104a3d40b30ad67ffa441ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGame
+--- !u!1 &429659953 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6144821685025557639, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
+  m_PrefabInstance: {fileID: 7723310646955057948}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &439471723
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,7 +904,7 @@ GameObject:
   - component: {fileID: 439471724}
   - component: {fileID: 439471726}
   - component: {fileID: 439471725}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: StandSlot_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2178,7 +2187,7 @@ GameObject:
   - component: {fileID: 814426807}
   - component: {fileID: 814426806}
   - component: {fileID: 814426805}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: StandSlot_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2475,7 +2484,7 @@ GameObject:
   m_Component:
   - component: {fileID: 931518901}
   - component: {fileID: 931518902}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: StandingController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3785,6 +3794,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1353443824}
   m_CullTransparentMesh: 1
+--- !u!1 &1391241185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8262295006042523156, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
+  m_PrefabInstance: {fileID: 7723310646955057948}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1439846287 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3292594675853203072, guid: 75d069f124aba2348a57eae4755ce60d, type: 3}
@@ -5098,7 +5112,7 @@ GameObject:
   - component: {fileID: 1825540672}
   - component: {fileID: 1825540671}
   - component: {fileID: 1825540670}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: StandSlot_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6202,7 +6216,7 @@ GameObject:
   - component: {fileID: 2135744837}
   - component: {fileID: 2135744836}
   - component: {fileID: 2135744835}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: StandSlot_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6509,17 +6523,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1709225974}
     - target: {fileID: 1383807444262210797, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
-      propertyPath: 'hideTargets.Array.data[0]'
-      value: 
-      objectReference: {fileID: 931518899}
+      propertyPath: hideTargets.Array.size
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 1383807444262210797, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
-      propertyPath: 'hideTargets.Array.data[1]'
+      propertyPath: 'hideTargets.Array.data[0]'
       value: 
       objectReference: {fileID: 1911989265}
     - target: {fileID: 1383807444262210797, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
-      propertyPath: 'hideTargets.Array.data[3]'
+      propertyPath: 'hideTargets.Array.data[1]'
+      value: 
+      objectReference: {fileID: 429659953}
+    - target: {fileID: 1383807444262210797, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
+      propertyPath: 'hideTargets.Array.data[2]'
       value: 
       objectReference: {fileID: 2030012213}
+    - target: {fileID: 1383807444262210797, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
+      propertyPath: 'hideTargets.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1391241185}
+    - target: {fileID: 1383807444262210797, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
+      propertyPath: 'hideTargets.Array.data[4]'
+      value: 
+      objectReference: {fileID: 931518899}
     - target: {fileID: 1506171336825947731, guid: 78014f26f64e17e42b853f5832a52809, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
