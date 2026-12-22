@@ -1481,7 +1481,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 4674888877591680334, guid: 9701150d456f20c40ab9a5db98dc7f70, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -3734,6 +3734,14 @@ PrefabInstance:
     - target: {fileID: 5922262502614037370, guid: 049dc4411d7bf7848b30dc584d5571f3, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -617.11597
+      objectReference: {fileID: 0}
+    - target: {fileID: 6568906030011738391, guid: 049dc4411d7bf7848b30dc584d5571f3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 27.448242
+      objectReference: {fileID: 0}
+    - target: {fileID: 6568906030011738391, guid: 049dc4411d7bf7848b30dc584d5571f3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.26416
       objectReference: {fileID: 0}
     - target: {fileID: 7261263986873049298, guid: 049dc4411d7bf7848b30dc584d5571f3, type: 3}
       propertyPath: m_AnchorMax.y

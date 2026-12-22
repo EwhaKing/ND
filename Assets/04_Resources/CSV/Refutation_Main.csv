@@ -1,4 +1,15 @@
 id,character,dialogue,expression,standName,isWeakPoint,correctEvidenceId
+fail_common,유스티티아,그만.,,god
+fail_common,나,……!,,player
+fail_common,유스티티아,더는 심문을 계속할 수 없겠군.,,god
+fail_common,나,잠깐만요. 아직 알아내지 못한 게…,,player
+fail_common,유스티티아,그대는 내가 무엇을 맡겼는지 잊은 모양이군.,,god
+fail_common,유스티티아,기억을 들여다보는 일은 단순히 문을 열고 들어가는 것과는 다르다.,,god
+fail_common,유스티티아,그 문을 닫아버리는 것 역시 사람의 마음에 달린 일이니.,,god
+fail_common,,발밑에 미세한 균열이 생긴다.,,
+fail_common,유스티티아,안타깝군. 이번 심문은 여기까지다.,,god
+fail_common,,순식간에 무너져 내리는 심판장.,,
+
 ref_01,유정,"쌤, 그럼 쌤이 저를 돌려보내주실 수 있는 거예요?",yujeong05,yujeong,,
 ref_01,나,아무래도 그런 모양인데….,player01,player,,
 ref_01,유정,그럼 빨리 돌려보내주세요!,yujeong06,yujeong,,

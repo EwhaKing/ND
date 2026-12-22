@@ -1648,7 +1648,7 @@ MonoBehaviour:
   evidenceSelectionPanel: {fileID: 1950776152}
   evidenceSlotPrefab: {fileID: 478589272096119111, guid: 3f4b4064d8226bc4ab6f2d6bb2928599, type: 3}
   evidenceContentParent: {fileID: 1301139576}
-  standingController: {fileID: 0}
+  standingController: {fileID: 1184371316}
   defaultWrongMessage: "(\uC774 \uC99D\uAC70\uB85C\uB294 \uBC29\uAE08\uC758 \uC9C4\uC220\uC744
     \uBC18\uBC15\uD558\uAE30 \uC5B4\uB835\uB2E4.)"
 --- !u!114 &1068760404
