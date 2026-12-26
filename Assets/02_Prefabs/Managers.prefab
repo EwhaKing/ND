@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33c506ba65d9e4545bc293d9037551f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameProgressManager
-  forceSkipForTesting: 0
+  forceSkipForTesting: 1
   playCount: 2
   currentStep: 2
   lobbySceneName: LobbyScene

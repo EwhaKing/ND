@@ -328,6 +328,14 @@ public class ScenarioRunner : MonoBehaviour
             standingController.SetColor(entry.standName);
         }
 
+        // 첫 대사 전에 빈 대화창으로 넘기는 방법을 알려준다
+        if (!isSkipping && TutorialUI.Instance != null && TutorialUI.Instance.CanShow)
+        {
+            dialogueManager.ShowEmpty();
+            TutorialUI.Instance.TryShow();
+            yield return new WaitWhile(() => TutorialUI.IsBlocking);
+        }
+
         isWaitingForDialogue = true;
 
         dialogueManager.ShowSingleLine(
@@ -335,7 +343,6 @@ public class ScenarioRunner : MonoBehaviour
             entry.dialogue,
             OnDialogueFinished
         );
-
 
         if (isSkipping)
         {

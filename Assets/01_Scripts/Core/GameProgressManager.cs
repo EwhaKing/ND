@@ -311,6 +311,8 @@ public class GameProgressManager : MonoBehaviour
             InventoryManager.Instance.ClearInventory();
         }
 
+        if (playCount < 2) TutorialUI.ResetSeen();
+
         currentStep = GameFlowStep.PrologueDialogue;
 
         SceneManager.LoadScene(chatSceneName);

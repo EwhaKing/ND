@@ -137,6 +137,7 @@ public class RefutationRunner : MonoBehaviour
                         // 실패 연출 후 같은 논파 Step부터 재도전
                         onFail: () => RunFailSteps(step, () => RunSteps(steps, index, onComplete))
                     );
+                    if (TutorialUI.Instance != null) TutorialUI.Instance.TryShow();
                 }
                 else
                 {

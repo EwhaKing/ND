@@ -67,10 +67,11 @@ public class RefutationManager : MonoBehaviour
     private void Update()
     {
         if (isRefutationFinished) return;
+        if (TutorialUI.IsBlocking) return;
 
         if (isWaitingForClick)
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
             {
                 ReturnToTestimony();
             }
@@ -259,7 +260,7 @@ public class RefutationManager : MonoBehaviour
         ShowCurrentLine();
     }
 
-    private void OpenEvidenceSelection()
+    public void OpenEvidenceSelection()
     {
         if (testimonyIdList == null || testimonyIdList.Count == 0) return;
 
