@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// PointClickDialogueManager
@@ -248,8 +249,22 @@ public class PointClickDialogueManager : MonoBehaviour
     }
 
     // 다음 대사가 있는지 확인
+    private int lastAdvanceFrame = -1;   // 한 번에 두 줄 넘어가는 것 방지
+
+    private void Update()
+    {
+        if (!IsShowing || TutorialUI.IsBlocking) return;
+        if (!Input.GetKeyDown(KeyCode.Space)) return;
+
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        CloseDialogue();
+    }
+
     public void CloseDialogue()
     {
+        if (Time.frameCount == lastAdvanceFrame) return;
+        lastAdvanceFrame = Time.frameCount;
+
         if (sentences.Count > 0)
         {
             DisplayNextSentence();

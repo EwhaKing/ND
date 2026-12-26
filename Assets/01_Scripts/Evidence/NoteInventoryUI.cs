@@ -49,6 +49,8 @@ public class NoteInventoryUI : MonoBehaviour, IPointerClickHandler
 
     public bool IsDetailPanelOpen => detailPanel != null && detailPanel.activeSelf;
 
+    public bool IsOpen => isOpen;
+
     private void Start()
     {
         if (inventoryPanel == null) inventoryPanel = GetComponent<RectTransform>();
@@ -78,7 +80,7 @@ public class NoteInventoryUI : MonoBehaviour, IPointerClickHandler
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.I))
+        if (Input.GetKeyDown(KeyCode.I) && !TutorialUI.IsBlocking)
         {
             ToggleInventory();
         }

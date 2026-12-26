@@ -125,6 +125,7 @@ public class InvestigationSceneController : MonoBehaviour
         if (investigationManager != null)
         {
             investigationManager.InitializeStage(currentStageObject.transform);
+            if (TutorialUI.Instance != null) TutorialUI.Instance.TryShow();
         }
         else
         {

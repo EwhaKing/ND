@@ -141,6 +141,8 @@ public class ChatDialogueManager : MonoBehaviour
     {
         if (!Input.GetKeyDown(KeyCode.Space)) return;
 
+        if (TutorialUI.IsBlocking) return;
+
         // 대화창이 꺼져 있으면(CG, 페이드, 선택지 등) 무시
         if (dialogueRoot != null && !dialogueRoot.activeInHierarchy) return;
 
@@ -354,6 +356,16 @@ public class ChatDialogueManager : MonoBehaviour
             nextIndicator.SetActive(false);
         }
     }
+    
+    // 글자 없이 빈 대화창만 보여준다 (튜토리얼용)
+    public void ShowEmpty()
+    {
+        gameObject.SetActive(true);
+        ShowDialogueUI();
+        ResetDialogueUI();
+        if (nextIndicator != null) nextIndicator.SetActive(true);
+    }
+
     public void ShowDialogueUI()
     {
         if (dialogueRoot != null)
