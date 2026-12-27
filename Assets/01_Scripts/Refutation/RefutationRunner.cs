@@ -133,7 +133,7 @@ public class RefutationRunner : MonoBehaviour
                 {
                     refutationManager.StartRefutation(
                         step.testimonyIds,
-                        onSuccess: next,
+                        onSuccess: () => PlaySuccessDialogue(next),
                         // 실패 연출 후 같은 논파 Step부터 재도전
                         onFail: () => RunFailSteps(step, () => RunSteps(steps, index, onComplete))
                     );
@@ -157,6 +157,22 @@ public class RefutationRunner : MonoBehaviour
                 next();
                 break;
         }
+    }
+
+    // 제출한 정답 단서에 맞는 대사가 있으면 출력한 뒤 다음 Step으로 진행
+    private void PlaySuccessDialogue(Action onComplete)
+    {
+        string groupId = refutationManager.SuccessDialogueId;
+
+        if (refutationDatabase == null || refutationDatabase.GetDialogueGroup(groupId) == null)
+        {
+            onComplete?.Invoke();
+            return;
+        }
+
+        if (generalDialogueGroup != null) generalDialogueGroup.SetActive(true);
+        if (refutationUIGroup != null) refutationUIGroup.SetActive(false);
+        RunDialogueGroupStep(groupId, onComplete);
     }
 
     private void RunDialogueGroupStep(string groupId, Action onComplete)
