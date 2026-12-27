@@ -75,6 +75,12 @@ public class RefutationManager : MonoBehaviour
 
         if (!isSelectingEvidence)
         {
+            // 클릭/Space: 증언 타이핑만 즉시 완료 (창은 닫지 않음)
+            if (testimonyDialogueManager != null && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)))
+            {
+                testimonyDialogueManager.ForceCompleteTyping();
+            }
+
             if (Input.GetKeyDown(KeyCode.LeftArrow)) OnClickPrev();
             if (Input.GetKeyDown(KeyCode.RightArrow)) OnClickNext();
 
