@@ -1914,7 +1914,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4729498483267377739, guid: 049dc4411d7bf7848b30dc584d5571f3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 2.5872803
+      value: 2.5874023
       objectReference: {fileID: 0}
     - target: {fileID: 4729498483267377739, guid: 049dc4411d7bf7848b30dc584d5571f3, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -3542,6 +3542,8 @@ MonoBehaviour:
     label: "\uD074\uB9AD \uB610\uB294 Space"
     mustClick: 1
     openEvidence: 0
+    openInventory: 0
+    doubleClickSlot: 0
   dimAlpha: 0.75
   frameTexture: {fileID: 2800000, guid: 120861b4ea39c7a4b8ef34499064d547, type: 3}
   boxWidth: 1100
@@ -4658,7 +4660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameProgressManager
   forceSkipForTesting: 1
   playCount: 1
-  currentStep: 1
+  currentStep: 7
   lobbySceneName: LobbyScene
   chatSceneName: ChatScene
   findSceneName: FindScene
@@ -6213,19 +6215,19 @@ MonoBehaviour:
   standingController: {fileID: 931518902}
   prologueScenario: {fileID: 11400000, guid: 1b17f20cf8dc8e2438960fc67a72c958, type: 2}
   chapter1PrologueScenario: {fileID: 11400000, guid: 20ca65d9f4226934784d2876f776d54a, type: 2}
-  chapter1Stage1Scenario: {fileID: 11400000, guid: eb80967a6d677f846882326bad290a3f, type: 2}
+  chapter1Stage1Scenario: {fileID: 11400000, guid: 25644f9e5b27789499da7a0c61d8dcc5, type: 2}
   chapter1Stage1Refutation1SuccessScenario: {fileID: 11400000, guid: c1f76e32cbaa3c84681c7b4c622a2afb, type: 2}
   chapter1Stage1ConclutionSScenario: {fileID: 11400000, guid: 4750b2b4c32bbca47b9dbaab5bd04751, type: 2}
   chapter1Stage1ConclutionFScenario: {fileID: 11400000, guid: ad0ed25dfa5d72e4abdb5cef4f9600f5, type: 2}
   chapter1Stage2Scenario: {fileID: 11400000, guid: eb9bf2097d95a024898d6002a939ac51, type: 2}
   chapter1Stage2RefutationSuccessScenario: {fileID: 11400000, guid: a087068733682bb45ba5b974ab8fce0a, type: 2}
-  chapter1Stage3IntroScenario: {fileID: 0}
-  chapter1Stage3RefutationIntroScenario: {fileID: 0}
-  chapter1Stage3RevealScenario: {fileID: 0}
-  chapter1Stage3FinalRefutationScenario: {fileID: 0}
-  chapter1Stage3ClearScenario: {fileID: 0}
-  chapter1Stage4IntroScenario: {fileID: 0}
-  chapter1Stage4MemoryScenario: {fileID: 0}
+  chapter1Stage3IntroScenario: {fileID: 11400000, guid: cedae55168bc9914da6db9726bd8f8a9, type: 2}
+  chapter1Stage3RefutationIntroScenario: {fileID: 11400000, guid: 95ad45adbd0d96e4bbc0602baa446fc9, type: 2}
+  chapter1Stage3RevealScenario: {fileID: 11400000, guid: e25c1f61aeda9d84f8ed4e3e19591ec8, type: 2}
+  chapter1Stage3FinalRefutationScenario: {fileID: 11400000, guid: c382b0ee05c9f5b408cc5b207615f32b, type: 2}
+  chapter1Stage3ClearScenario: {fileID: 11400000, guid: eb53c8da8ca2859439ab92cddc9748f1, type: 2}
+  chapter1Stage4IntroScenario: {fileID: 11400000, guid: 92a78811c1d553642914dde1025fbccb, type: 2}
+  chapter1Stage4MemoryScenario: {fileID: 11400000, guid: 60148be19a2754842a0ec6ba1085bd1e, type: 2}
   fadeDuration: 0.5
   blackHoldDuration: 0.3
 --- !u!4 &2103180771
