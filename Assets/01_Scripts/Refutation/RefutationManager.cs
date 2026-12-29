@@ -49,11 +49,14 @@ public class RefutationManager : MonoBehaviour
     private int currentIndex = 0;
     private string lockedTestimonyId;
     private bool isSelectingEvidence = false;
-    private bool isWaitingForClick = false;
+    private bool isShowingWrongDialogue = false;
     private bool isRefutationFinished = false;
 
     private Action onSuccessCallback;
     private Action onFailCallback;
+
+    // 정답 경로별 대사 그룹 ID (증언ID_단서ID)
+    public string SuccessDialogueId { get; private set; }
 
     // 최초 목숨 수 (재도전 시 이 값으로 되돌림). -1 = 아직 기록 전
     private int initialLife = -1;
@@ -66,20 +69,18 @@ public class RefutationManager : MonoBehaviour
 
     private void Update()
     {
-        if (isRefutationFinished) return;
+        // 오답 대사 중에는 ChatDialogueManager만 입력을 처리
+        if (isRefutationFinished || isShowingWrongDialogue) return;
         if (TutorialUI.IsBlocking) return;
-
-        if (isWaitingForClick)
-        {
-            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
-            {
-                ReturnToTestimony();
-            }
-            return;
-        }
 
         if (!isSelectingEvidence)
         {
+            // 클릭/Space: 증언 타이핑만 즉시 완료 (창은 닫지 않음)
+            if (testimonyDialogueManager != null && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space)))
+            {
+                testimonyDialogueManager.ForceCompleteTyping();
+            }
+
             if (Input.GetKeyDown(KeyCode.LeftArrow)) OnClickPrev();
             if (Input.GetKeyDown(KeyCode.RightArrow)) OnClickNext();
 
@@ -126,7 +127,7 @@ public class RefutationManager : MonoBehaviour
 
         currentIndex = 0;
         isSelectingEvidence = false;
-        isWaitingForClick = false;
+        isShowingWrongDialogue = false;
         isRefutationFinished = false;
 
         // UI 초기 상태 리셋
@@ -195,9 +196,10 @@ public class RefutationManager : MonoBehaviour
 
         var customWrongDialogue = refutationDatabase.GetCustomWrongDialogue(lockedTestimonyId, selectedEvidenceId);
 
-        if (customWrongDialogue != null && customWrongDialogue.Count > 0)
+        List<ChatDialogueManager.DialogueLine> lines = new();
+
+        if (customWrongDialogue != null)
         {
-            List<ChatDialogueManager.DialogueLine> lines = new();
             foreach (var item in customWrongDialogue)
             {
                 lines.Add(new ChatDialogueManager.DialogueLine
@@ -206,31 +208,32 @@ public class RefutationManager : MonoBehaviour
                     dialogue = item.wrongMessage
                 });
             }
+        }
 
-            if (generalDialogueManager != null)
-            {
-                generalDialogueManager.ShowDialogueUI();
-                generalDialogueManager.StartDialogue(lines.ToArray(), ReturnToTestimony);
-            }
-            else
-            {
-                ReturnToTestimony();
-            }
-        }
-        else
+        // 커스텀 대사가 없으면 기본 오답 대사 사용
+        if (lines.Count == 0)
         {
-            if (generalDialogueManager != null)
+            lines.Add(new ChatDialogueManager.DialogueLine
             {
-                generalDialogueManager.ShowDialogueUI();
-                generalDialogueManager.ShowSingleLine(string.Empty, defaultWrongMessage, null);
-            }
-            isWaitingForClick = true;
+                speaker = string.Empty,
+                dialogue = defaultWrongMessage
+            });
         }
+
+        if (generalDialogueManager == null)
+        {
+            ReturnToTestimony();
+            return;
+        }
+
+        isShowingWrongDialogue = true;
+        generalDialogueManager.ShowDialogueUI();
+        generalDialogueManager.StartDialogue(lines.ToArray(), ReturnToTestimony);
     }
 
     private void ReturnToTestimony()
     {
-        isWaitingForClick = false;
+        isShowingWrongDialogue = false;
         isSelectingEvidence = false;
 
         // 3. 증언으로 복귀 시: 일반 대화 UI 그룹을 끄고, 논파 UI 그룹을 켬
@@ -248,14 +251,14 @@ public class RefutationManager : MonoBehaviour
 
     public void OnClickPrev()
     {
-        if (isSelectingEvidence || isWaitingForClick || currentIndex <= 0) return;
+        if (isSelectingEvidence || isShowingWrongDialogue || currentIndex <= 0) return;
         currentIndex--;
         ShowCurrentLine();
     }
 
     public void OnClickNext()
     {
-        if (isSelectingEvidence || isWaitingForClick || currentIndex >= testimonyIdList.Count - 1) return;
+        if (isSelectingEvidence || isShowingWrongDialogue || currentIndex >= testimonyIdList.Count - 1) return;
         currentIndex++;
         ShowCurrentLine();
     }
@@ -316,8 +319,9 @@ public class RefutationManager : MonoBehaviour
 
         if (evidenceSelectionPanel != null) evidenceSelectionPanel.SetActive(false);
 
-        if (entry.isWeakPoint && entry.correctEvidenceId == selectedEvidenceId)
+        if (entry.isWeakPoint && IsCorrectEvidence(entry.correctEvidenceId, selectedEvidenceId))
         {
+            SuccessDialogueId = $"{lockedTestimonyId}_{selectedEvidenceId}";
             HandleCorrectEvidence();
         }
         else
@@ -326,10 +330,20 @@ public class RefutationManager : MonoBehaviour
         }
     }
 
+    // correctEvidenceId에 '|'로 구분해 적은 단서 중 하나면 정답
+    private bool IsCorrectEvidence(string correctEvidenceIds, string selectedEvidenceId)
+    {
+        foreach (string id in correctEvidenceIds.Split('|'))
+        {
+            if (id.Trim() == selectedEvidenceId) return true;
+        }
+        return false;
+    }
+
     private void HandleCorrectEvidence()
     {
         isSelectingEvidence = false;
-        isWaitingForClick = false;
+        isShowingWrongDialogue = false;
         isRefutationFinished = true; // Update() 내의 마우스/키보드 입력을 완전히 차단
 
         // 단서 창 및 논파 UI 요소 숨김
@@ -386,7 +400,7 @@ public class RefutationManager : MonoBehaviour
     private void FailRefutation()
     {
         isSelectingEvidence = false;
-        isWaitingForClick = false;
+        isShowingWrongDialogue = false;
         isRefutationFinished = true;
 
         if (generalDialogueGroup != null) generalDialogueGroup.SetActive(false);
@@ -402,6 +416,6 @@ public class RefutationManager : MonoBehaviour
         if (refutationArrowsUI != null) refutationArrowsUI.SetActive(true);
 
         isSelectingEvidence = false;
-        isWaitingForClick = false;
+        isShowingWrongDialogue = false;
     }
 }

@@ -91,15 +91,23 @@ S2B_ok,나,그랬구나.,player00,player
 S2B_ok,유정,근데 라면 좋아하는 건 진짜예요!,yujeong03,yujeong
 
 S2C_01,유정,이거 보세요!,yujeong03,yujeong,FALSE,
-S2C_02,유정,저 생일 케이크랑 새 신발도 전부 제 거예요!,,yujeong,TRUE,C1_Room_Sneakers
+S2C_02,유정,저 생일 케이크랑 새 신발도 전부 제 거예요!,,yujeong,TRUE,C1_Room_Sneakers|C1_Room_Cake
 S2C_03,유정,부럽죠?,yujeong02,yujeong,FALSE,
 
-S2C_mid,나,저 신발도 네 거라고?,player04,player
-S2C_mid,유정,네!,yujeong03,yujeong
-S2C_mid,나,네 발 사이즈가 280mm나 되니?,,player
-S2C_mid,유정,…,yujeong01,yujeong
-S2C_mid,유정,제가 원래 신발 큰 걸 좋아하거든요!,yujeong03,yujeong
-S2C_mid,나,저 정도면 걸어 다니기도 힘들 것 같은데.,player01,player
+S2C_02_C1_Room_Sneakers,나,저 신발도 네 거라고?,player04,player
+S2C_02_C1_Room_Sneakers,유정,네!,yujeong03,yujeong
+S2C_02_C1_Room_Sneakers,나,네 발 사이즈가 280mm나 되니?,,player
+S2C_02_C1_Room_Sneakers,유정,…,yujeong01,yujeong
+S2C_02_C1_Room_Sneakers,유정,제가 원래 신발 큰 걸 좋아하거든요!,yujeong03,yujeong
+S2C_02_C1_Room_Sneakers,나,저 정도면 걸어 다니기도 힘들 것 같은데.,player01,player
+
+S2C_02_C1_Room_Cake,나,그런데 이 케이크에 꽂힌 초가 이상한데.,player04,player
+S2C_02_C1_Room_Cake,유정,초요?,yujeong03,yujeong
+S2C_02_C1_Room_Cake,나,"큰 초가 세 개, 작은 초가 아홉 개.",,player
+S2C_02_C1_Room_Cake,나,네 나이는 아니잖아?,,player
+S2C_02_C1_Room_Cake,유정,…….,yujeong01,yujeong
+S2C_02_C1_Room_Cake,유정,초가 귀여워서 그냥 많이 꽂았나 보죠!,yujeong03,yujeong
+
 S2C_mid,나,아무리 봐도 네가 받은 선물 같지는 않은데.,,player
 
 S2C_05,유정,진짜 아빠가 저한테 사주신 거라니까요!,yujeong05,yujeong,TRUE,C1_Room_Letter

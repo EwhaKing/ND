@@ -147,9 +147,6 @@ public class StageRevealSequence : MonoBehaviour
         if (hasPlayed) return;
         hasPlayed = true;
 
-        // 연출 중 중복 클릭 방지
-        if (triggerButton != null) triggerButton.interactable = false;
-
         onSequenceStarted?.Invoke();
 
         if (HasAnyDialogueText() && PointClickDialogueManager.Instance != null)
@@ -172,6 +169,9 @@ public class StageRevealSequence : MonoBehaviour
 
     private void StartZoomThenFinish()
     {
+        // 대사가 끝난 뒤 비활성화 → 이 시점에 이미지가 보임
+        if (triggerButton != null) triggerButton.interactable = false;
+
         ApplySwapSprite();
 
         if (useZoom && zoomTarget != null)
