@@ -197,8 +197,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -786.9, y: -327}
-  m_SizeDelta: {x: 115.4708, y: 205.102}
+  m_AnchoredPosition: {x: -566.0261, y: -344.6469}
+  m_SizeDelta: {x: 219.4187, y: 120.1555}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7795618450014331392
 CanvasRenderer:
@@ -230,7 +230,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 6768139323804525417, guid: 2a6d037236a85c64baf79bb929a7394d, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -257,13 +257,13 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
+  m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 0}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -310,7 +310,7 @@ MonoBehaviour:
       \uAD00\uB828\uC774 \uC788\uC744\uC9C0\uB3C4 \uBAA8\uB978\uB2E4. \uC870\uC0AC\uD574\uBCF4\uC790.)"
   useZoom: 1
   zoomTarget: {fileID: 5772365933561703504}
-  zoomScale: 4
+  zoomScale: 6.828
   zoomPosition: {x: -881.7, y: -3.15}
   zoomDuration: 0
   zoomCurve:
