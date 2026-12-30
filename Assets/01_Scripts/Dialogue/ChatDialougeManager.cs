@@ -233,6 +233,7 @@ public class ChatDialogueManager : MonoBehaviour
             dialogueText.text += character;
 
             yield return new WaitForSecondsRealtime(typingSpeed);
+            if (char.IsLetterOrDigit(character)) SFXPlayer.Instance?.PlayTyping();
         }
 
         typingCoroutine = null;

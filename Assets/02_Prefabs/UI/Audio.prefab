@@ -175,7 +175,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2edbf0ec4b93cb449b14001c5f28b1fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SFXPlayer
-  itemGetClip: {fileID: 8300000, guid: 837f40217c20c5d40ae41f2d7a3202ce, type: 3}
+  itemGetClip: {fileID: 8300000, guid: 0dec1ddbe4f983142801b77094b4b124, type: 3}
+  refuteClip: {fileID: 8300000, guid: 56c724e28d1112447896ff09f834fa24, type: 3}
+  wrongClip: {fileID: 0}
+  gavelClip: {fileID: 8300000, guid: 1fdf89f810618c44598b393b5b36bf1c, type: 3}
+  pageClip: {fileID: 8300000, guid: 33bf13e4ce48d27478e69bfdc82195c6, type: 3}
+  combineClip: {fileID: 0}
+  photoClip: {fileID: 8300000, guid: 2397d55bb4b6f674bb6e1b1c9b357c7e, type: 3}
+  clickClip: {fileID: 8300000, guid: 75cff0c4de5dfe94da335d201b2a6198, type: 3}
+  silentButtons:
+  - ClickArea
+  - HideClickArea
+  - ScreenClickArea
+  - CG
+  - SpeechBubble
+  - ANDButton
+  - ENDButton
+  - CombineButton
+  - next
+  - pre
+  typingClip: {fileID: 8300000, guid: f63f8f0fea40991449c97ba45959f1d2, type: 3}
+  typingVolume: 0.5
+  loopFadeTime: 0.5
+  lobbyScene: LobbyScene
 --- !u!1 &8993099922188996699
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,6 +208,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8101175975845471682}
   - component: {fileID: 6676873075835535017}
+  - component: {fileID: 7311743885791270987}
   m_Layer: 0
   m_Name: BGMPlayer
   m_TagString: Untagged
@@ -221,7 +244,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b5b66c874b7360b41863ded6a1774744, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -305,3 +328,16 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7311743885791270987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8993099922188996699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f88714557a096a64e9982de4eb4549db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BGMPlayer
+  fadeTime: 0.8

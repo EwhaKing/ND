@@ -181,6 +181,7 @@ public class RefutationManager : MonoBehaviour
     {
         playerLife--;
         UpdateLifeUI();
+        SFXPlayer.Instance?.PlayWrong();
 
         if (playerLife <= 0)
         {
@@ -357,6 +358,8 @@ public class RefutationManager : MonoBehaviour
 
     private System.Collections.IEnumerator CoSuccessCutinRoutine()
     {
+        SFXPlayer.Instance?.PlayRefute();
+
         RectTransform popupRect = successPopupUI != null ? successPopupUI.GetComponent<RectTransform>() : null;
         Vector2 basePos = shakeTarget != null ? shakeTarget.anchoredPosition : Vector2.zero;
 

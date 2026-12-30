@@ -1554,6 +1554,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Audio
       objectReference: {fileID: 0}
+    - target: {fileID: 6676873075835535017, guid: 679a642e36f6eab4ca6297a948cd0de9, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6676873075835535017, guid: 679a642e36f6eab4ca6297a948cd0de9, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: dee136900aec7a341b6f04a89f907b10, type: 3}
     - target: {fileID: 9195118822321558428, guid: 679a642e36f6eab4ca6297a948cd0de9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1470.7418

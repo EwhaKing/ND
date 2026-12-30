@@ -107,6 +107,7 @@ public class NoteInventoryUI : MonoBehaviour, IPointerClickHandler
     {
         if (PointClickDialogueManager.Instance != null && PointClickDialogueManager.Instance.IsBusy) return;
         isOpen = !isOpen;
+        SFXPlayer.Instance?.PlayPage(); 
 
         if (isOpen)
         {
@@ -181,6 +182,7 @@ public class NoteInventoryUI : MonoBehaviour, IPointerClickHandler
         int next = Mathf.Clamp(pageIndex + delta, 0, pageCount - 1);
         if (next == pageIndex) return;
 
+        SFXPlayer.Instance?.PlayPage(); 
         StartCoroutine(PageRoutine(next));
     }
 
