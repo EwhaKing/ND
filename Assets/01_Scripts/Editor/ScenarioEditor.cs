@@ -286,6 +286,20 @@ public class ScenarioDataEditor : Editor
             case ScenarioStepType.Animation:
                 DrawAnimationFields(step);
                 break;
+
+            case ScenarioStepType.Sound:
+                step.soundClip = (AudioClip)EditorGUILayout.ObjectField("소리", step.soundClip, typeof(AudioClip), false);
+                step.soundVolume = EditorGUILayout.Slider("크기", step.soundVolume, 0f, 1f);
+                step.soundLoop = EditorGUILayout.Toggle("계속 반복", step.soundLoop);
+                break;
+
+            case ScenarioStepType.Bgm:
+                step.bgmClip = (AudioClip)EditorGUILayout.ObjectField("음악 (비우면 멈춤)", step.bgmClip, typeof(AudioClip), false);
+                break;
+
+            case ScenarioStepType.SoundStop:
+                EditorGUILayout.HelpBox("반복 중인 소리를 멈춥니다.", MessageType.Info);
+                break;
         }
     }
     private void SwapSteps(int firstIndex, int secondIndex)

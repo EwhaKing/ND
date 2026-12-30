@@ -269,6 +269,8 @@ public class GameProgressManager : MonoBehaviour
     /// </summary>
     public void LoadGameAndChangeScene(SaveGameData data, string playSceneName = "ChatScene")
     {
+        SFXPlayer.Instance?.StopLoop();
+        
         pendingSaveData = data;
 
         // 중복 등록 방지 후 등록

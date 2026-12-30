@@ -45,7 +45,10 @@ public enum ScenarioStepType
     Fade,
     Animation,
     BackgroundChange,
-    Shake
+    Shake,
+    Sound,
+    SoundStop,
+    Bgm
 }
 
 /// <summary>
@@ -112,6 +115,12 @@ public class ScenarioStep
     public float shakeDuration = 0.4f;   // 흔들리는 시간(초)
     public float shakeStrength = 12f;    // 흔들림 세기(픽셀)
     public bool waitForShake = false;    // true면 흔들림이 끝날 때까지 다음 대사를 기다림
+
+    [Header("Sound")]
+    public AudioClip soundClip;
+    public AudioClip bgmClip;
+    public float soundVolume = 1f;
+    public bool soundLoop = false;   // true면 SoundStop까지 계속 반복
 }
 
 /// <summary>

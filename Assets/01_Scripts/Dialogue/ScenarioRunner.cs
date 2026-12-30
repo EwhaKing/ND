@@ -195,6 +195,10 @@ public class ScenarioRunner : MonoBehaviour
             else if (past.stepType == ScenarioStepType.BackgroundChange &&
                      backgroundImage != null && past.cgSprite != null)
                 backgroundImage.sprite = past.cgSprite;
+            else if (past.stepType == ScenarioStepType.Sound && past.soundLoop) PlaySound(past);
+            else if (past.stepType == ScenarioStepType.SoundStop) SFXPlayer.Instance?.StopLoop();
+            else if (past.stepType == ScenarioStepType.SoundStop) SFXPlayer.Instance?.StopLoop();
+            else if (past.stepType == ScenarioStepType.Bgm) BGMPlayer.Instance?.Change(past.bgmClip);
         }
 
         for (currentStepIndex = startStepIndex;
@@ -298,6 +302,18 @@ public class ScenarioRunner : MonoBehaviour
                     StartCoroutine(ShakeRoutine(step.shakeDuration, step.shakeStrength));   // 흔들리면서 바로 다음 대사 진행
                 break;
 
+            case ScenarioStepType.Sound:
+                PlaySound(step);
+                break;
+
+            case ScenarioStepType.SoundStop:
+                SFXPlayer.Instance?.StopLoop();
+                break;
+
+            case ScenarioStepType.Bgm:
+                BGMPlayer.Instance?.Change(step.bgmClip);
+                break;
+
             default:
                 Debug.LogWarning($"처리되지 않은 Step: {step.stepType}");
                 break;
@@ -371,6 +387,15 @@ public class ScenarioRunner : MonoBehaviour
                 () => !isWaitingForDialogue
             );
         }
+    }
+
+    // 스킵 중에는 반복 소리만 켠다
+    private void PlaySound(ScenarioStep step)
+    {
+        if (SFXPlayer.Instance == null) return;
+
+        if (step.soundLoop) SFXPlayer.Instance.PlayLoop(step.soundClip, step.soundVolume);
+        else if (!isSkipping) SFXPlayer.Instance.Play(step.soundClip, step.soundVolume);
     }
 
     private void OnDialogueFinished()

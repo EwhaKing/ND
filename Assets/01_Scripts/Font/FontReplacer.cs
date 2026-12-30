@@ -32,7 +32,7 @@ public class FontReplacer : EditorWindow
     [SerializeField] private TMP_FontAsset titleFont;
     [SerializeField] private string uiNames =
         "Menu, Settings, Save&Load, SkipCheck, MainInventoryPanel, FinishButton, " +
-        "CoreCountText, ProgressRateText, LifeText, TutorialUI";
+        "CoreCountText, ProgressRateText, LifeText, TutorialUI, ClueDetailManager";
     [SerializeField] private string titleNames = "ChapterTitle";
 
     private Vector2 scroll;

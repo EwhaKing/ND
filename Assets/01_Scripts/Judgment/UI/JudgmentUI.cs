@@ -58,12 +58,14 @@ public class JudgmentUI : MonoBehaviour
 
     private void OnClickAND()
     {
+        SFXPlayer.Instance?.PlayGavel();
         manager.SelectVerdict(JudgmentVerdict.AND);
     }
 
 
     private void OnClickEND()
     {
+        SFXPlayer.Instance?.PlayGavel();
         manager.SelectVerdict(JudgmentVerdict.END);
     }
 }

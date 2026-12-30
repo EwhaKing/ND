@@ -38,6 +38,7 @@ public class PuzzleManager : MonoBehaviour
             }
 
             photoPreviewPanel.SetActive(true);
+            SFXPlayer.Instance?.PlayPhoto();
             photoPreviewPanel.transform.SetAsLastSibling(); // UI 최상단 표시
         }
     }
